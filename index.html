@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirschgeist - L'Esprit du Cerf</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="compass">N</div>
+  <div id="herbs">🌿 <span id="herbCount">0</span> / <span id="herbTotal">56</span></div>
+  <div id="objective">Récolte les herbes rares</div>
+  <div id="stamina"><div id="staminaBar"></div></div>
+  <div id="timer">00:00</div>
+  <canvas id="minimap" width="160" height="160"></canvas>
+  <div id="crosshair">+</div>
+  <div id="prompt" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+
+<div id="mainMenu" class="screen">
+  <h1>HIRSCHGEIST</h1>
+  <h2>L'Esprit du Cerf</h2>
+  <button id="btnPlay">Jouer</button>
+  <button id="btnControls">Commandes</button>
+  <button id="btnOptions">Options</button>
+  <button id="btnCredits">Crédits</button>
+  <p class="small">Jeu inspiré de la forêt et de ses 56 plantes. Non affilié à une marque.</p>
+</div>
+
+<div id="controlsScreen" class="screen hidden">
+  <h1>Commandes</h1>
+  <p>ZQSD / WASD : se déplacer</p>
+  <p>Souris : regarder</p>
+  <p>Maj : sprinter</p>
+  <p>Espace : sauter</p>
+  <p>E : récolter / déposer à la distillerie</p>
+  <p>Échap : pause</p>
+  <button class="back">Retour</button>
+</div>
+
+<div id="optionsScreen" class="screen hidden">
+  <h1>Options</h1>
+  <label>Sensibilité souris <input type="range" id="optSens" min="1" max="10" value="5"></label>
+  <label>Distance de vue <input type="range" id="optFog" min="1" max="10" value="6"></label>
+  <label>Volume <input type="range" id="optVol" min="0" max="10" value="5"></label>
+  <button class="back">Retour</button>
+</div>
+
+<div id="creditsScreen" class="screen hidden">
+  <h1>Crédits</h1>
+  <p>Conception et code : toi et ton assistant IA</p>
+  <p>Moteur 3D : Three.js</p>
+  <button class="back">Retour</button>
+</div>
+
+<div id="pauseScreen" class="screen hidden">
+  <h1>Pause</h1>
+  <button id="btnResume">Reprendre</button>
+  <button id="btnQuit">Menu principal</button>
+</div>
+
+<div id="winScreen" class="screen hidden">
+  <h1>Recette reconstituée !</h1>
+  <p id="winText"></p>
+  <button id="btnReplay">Rejouer</button>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
